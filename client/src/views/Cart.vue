@@ -23,7 +23,7 @@
             :class="{ 'item-invalid': item.dish_status !== 1 || item.stock < item.quantity }"
           >
             <div class="item-image">
-              <img :src="item.image || defaultImage" :alt="item.dish_name" />
+              <DishImage :dish-name="item.dish_name" :price="item.price" />
             </div>
             <div class="item-info">
               <div class="item-header">
@@ -144,6 +144,7 @@ import { ShoppingCart, Loading } from '@element-plus/icons-vue'
 import { useCartStore } from '@/stores/cart'
 import api from '@/utils/api'
 import { ElMessage } from 'element-plus'
+import DishImage from '@/components/DishImage.vue'
 
 const router = useRouter()
 const cartStore = useCartStore()
@@ -151,8 +152,6 @@ const cartStore = useCartStore()
 const checkoutDialogVisible = ref(false)
 const remark = ref('')
 const submitting = ref(false)
-
-const defaultImage = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2Y1ZjdmYSIvPjx0ZXh0IHg9IjIwMCIgeT0iMTUwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzkwOTM5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuWbvueJh+WKoOi9veWwleafjTwvdGV4dD48L3N2Zz4='
 
 onMounted(() => {
   cartStore.fetchCart()
@@ -242,7 +241,13 @@ const submitOrder = async () => {
           height: 80px;
         }
 
-        img {
+        :deep(svg) {
+          width: 100%;
+          height: 100%;
+          display: block;
+        }
+
+        :deep(img) {
           width: 100%;
           height: 100%;
           object-fit: cover;

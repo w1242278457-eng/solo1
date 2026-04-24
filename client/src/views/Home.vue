@@ -49,7 +49,7 @@
         >
           <div class="badge-recommended">推荐</div>
           <div class="dish-image">
-            <img :src="dish.image || defaultImage" :alt="dish.name" />
+            <DishImage :dish-name="dish.name" :price="dish.price" />
           </div>
           <div class="dish-info">
             <div class="dish-name">{{ dish.name }}</div>
@@ -79,7 +79,7 @@
         >
           <div class="badge-hot">热销</div>
           <div class="dish-image">
-            <img :src="dish.image || defaultImage" :alt="dish.name" />
+            <DishImage :dish-name="dish.name" :price="dish.price" />
           </div>
           <div class="dish-info">
             <div class="dish-name">{{ dish.name }}</div>
@@ -108,7 +108,7 @@
           @click="viewDish(dish)"
         >
           <div class="dish-image">
-            <img :src="dish.image || defaultImage" :alt="dish.name" />
+            <DishImage :dish-name="dish.name" :price="dish.price" />
           </div>
           <div class="dish-info">
             <div class="dish-name">{{ dish.name }}</div>
@@ -129,12 +129,9 @@
 
     <el-dialog v-model="dishDialogVisible" :title="selectedDish?.name" width="500px">
       <div class="dish-detail" v-if="selectedDish">
-        <el-image
-          :src="selectedDish.image || defaultImage"
-          :alt="selectedDish.name"
-          fit="cover"
-          class="dish-detail-image"
-        />
+        <div class="dish-detail-image">
+          <DishImage :dish-name="selectedDish.name" :price="selectedDish.price" />
+        </div>
         <div class="dish-detail-info">
           <h3 class="dish-detail-name">{{ selectedDish.name }}</h3>
           <p class="dish-detail-desc">{{ selectedDish.description || '暂无描述' }}</p>
@@ -180,6 +177,7 @@ import api from '@/utils/api'
 import { useUserStore } from '@/stores/user'
 import { useCartStore } from '@/stores/cart'
 import { ElMessage } from 'element-plus'
+import DishImage from '@/components/DishImage.vue'
 
 const router = useRouter()
 const userStore = useUserStore()
@@ -194,8 +192,6 @@ const comboDishes = ref([])
 const dishDialogVisible = ref(false)
 const selectedDish = ref(null)
 const dishQuantity = ref(1)
-
-const defaultImage = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iI2Y1ZjdmYSIvPjx0ZXh0IHg9IjIwMCIgeT0iMTUwIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZmlsbD0iIzkwOTM5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPuWbvueJh+WKoOi9veWwleafjTwvdGV4dD48L3N2Zz4='
 
 onMounted(async () => {
   await Promise.all([
